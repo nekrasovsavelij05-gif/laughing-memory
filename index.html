@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Тебя взломали</title>
+</head>
+<body style="background:#000;color:#0f0;font-family:monospace;text-align:center;padding:20vh 10px">
+<h1>Тебя взломали 😈</h1>
+<p>Твоё устройство скомпрометировано.</p>
+<script>
+  history.pushState(null, '', location.href);
+  window.addEventListener('popstate', function () {
+    history.pushState(null, '', location.href);
+  });
+  window.addEventListener('beforeunload', function (e) {
+    e.preventDefault();
+    e.returnValue = '';
+  });
+</script>
+</body>
+</html>
