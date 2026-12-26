@@ -5,17 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Тебя взломали</title>
 </head>
-<body style="background:#000;color:#0f0;font-family:monospace;text-align:center;padding:20vh 10px;user-select:none;-webkit-user-select:none;">
+<body style="background:#000;color:#0f0;font-family:monospace;text-align:center;padding:20vh 10px;user-select:none;-webkit-user-select:none;touch-action:manipulation;">
 <h1>Тебя взломали 😈</h1>
 <p>Твоё устройство скомпрометировано.</p>
 <script>
-  // Блокировка кнопки "Назад"
-  history.pushState(null, '', location.href);
-  window.addEventListener('popstate', function () {
+  // Блокировка кнопки "Назад" (усиленная версия)
+  function lockBack() {
     history.pushState(null, '', location.href);
+  }
+  lockBack();
+
+  window.addEventListener('popstate', function () {
+    lockBack();
   });
 
-  // Предупреждение при закрытии/обновлении
+  // Повторная блокировка при каждом касании (для Яндекс Браузера)
+  document.addEventListener('touchstart', function () {
+    lockBack();
+  }, { passive: true });
+
+  // Предупреждение при закрытии/обновлении (работает на ПК, иногда на мобильных)
   window.addEventListener('beforeunload', function (e) {
     e.preventDefault();
     e.returnValue = '';
@@ -24,13 +33,6 @@
   // Запрет контекстного меню и выделения
   document.addEventListener('contextmenu', e => e.preventDefault());
   document.addEventListener('selectstart', e => e.preventDefault());
-
-  // Попытка полноэкранного режима при первом касании
-  document.addEventListener('click', () => {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.().catch(()=>{});
-    }
-  });
 
   // Перехват Esc на ПК
   document.addEventListener('keydown', e => {
